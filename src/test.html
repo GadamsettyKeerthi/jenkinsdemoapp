@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRUD Test</title>
+</head>
+<body>
+  <h2>Test CRUD API</h2>
+  <button onclick="getItems()">Get Items</button>
+  <button onclick="addItem()">Add Item</button>
+  <pre id="output"></pre>
+
+  <script>
+    function getItems() {
+      fetch("http://localhost:8085/api/items")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+        });
+    }
+
+    function addItem() {
+      fetch("http://localhost:8085/api/items", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "Tablet", price: 15000 })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+      });
+    }
+  </script>
+</body>
+</html>
